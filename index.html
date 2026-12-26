@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>FilmChats — Watch. Rate. Review. Discuss.</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FilmChats home"><img src="logo.svg" alt="FilmChats logo"></a>
+    <nav><a href="#latest">Latest reviews</a><a href="#write">Write a review</a></nav>
+    <div class="account">
+      <span id="user-label" class="muted">Not signed in</span>
+      <button id="login-open" class="btn btn-outline">Log in</button>
+      <button id="logout" class="btn btn-outline hidden">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR MOVIE COMMUNITY</p>
+        <h1>Every movie has<br><span>a story to discuss.</span></h1>
+        <p class="hero-sub">Discover opinions, share your reviews, rate films and join the conversation.</p>
+        <a class="btn btn-primary" href="#latest">Explore reviews <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ticket ticket-back">FILM<br>CHATS</div>
+        <div class="ticket ticket-front"><span>FC</span><small>NOW SHOWING</small><b>YOUR<br>TAKE<br>MATTERS.</b></div>
+        <div class="orb"></div>
+      </div>
+    </section>
+
+    <section class="section-head" id="latest">
+      <div><p class="eyebrow">THE COMMUNITY FEED</p><h2>Latest reviews</h2></div>
+      <button id="refresh" class="btn btn-outline">Refresh ↻</button>
+    </section>
+    <div id="reviews" class="review-grid">
+      <div class="empty-state">Connect your free database to start showing community reviews.</div>
+    </div>
+
+    <section class="write-panel" id="write">
+      <div>
+        <p class="eyebrow">HAVE YOUR SAY</p>
+        <h2>Watched something good?</h2>
+        <p class="muted">Share your honest opinion with the FilmChats community.</p>
+      </div>
+      <form id="review-form" class="review-form">
+        <label>Movie title<input id="movie-title" maxlength="100" required placeholder="e.g. Interstellar"></label>
+        <label>Poster image URL <span class="muted">(optional)</span><input id="poster-url" type="url" placeholder="https://..."></label>
+        <label>Your rating <span id="rating-value" class="rating-value">8/10</span>
+          <input id="rating" type="range" min="1" max="10" value="8">
+        </label>
+        <label>Your review<textarea id="review-body" rows="5" maxlength="3000" required placeholder="What did you think about this movie?"></textarea></label>
+        <button class="btn btn-primary" type="submit">Publish review</button>
+        <p id="form-message" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#" aria-label="FilmChats home"><img src="logo.svg" alt="FilmChats logo"></a><p>Watch. Rate. Review. Discuss.</p><small>Community opinions are the responsibility of their authors.</small></footer>
+
+  <dialog id="auth-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <p class="eyebrow">JOIN THE COMMUNITY</p><h2 id="auth-title">Welcome back</h2>
+    <form id="auth-form" class="review-form">
+      <label>Email<input id="auth-email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input id="auth-password" type="password" minlength="6" required autocomplete="current-password" placeholder="At least 6 characters"></label>
+      <button class="btn btn-primary" id="auth-submit" type="submit">Log in</button>
+      <p id="auth-message" class="form-message" aria-live="polite"></p>
+    </form>
+    <button id="toggle-auth" class="text-button">Need an account? Sign up</button>
+  </dialog>
+
+  <dialog id="comments-dialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <div id="comments-content"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
